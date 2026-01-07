@@ -1,0 +1,71 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+.python-version
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*.sublime-*
+
+# Git
+.git/
+.gitignore
+.gitattributes
+
+# Environment and config files
+.env.example
+.env.local
+.env.development
+.env.test
+.env.backup
+
+# Data files (sẽ mount qua volume)
+campaigns.json.backup
+credentials.json.backup
+*.json.backup
+
+# Logs
+*.log
+logs/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Test and temp files
+test/
+tests/
+*.test.py
+tmp/
+temp/
+
+# Documentation
+docs/
+README.md
+
+# Docker (self-reference)
+Dockerfile
+docker-compose.yml
+.dockerignore
+
+# Webhook files (không cần cho polling)
+main_1_webhook_no_invoice.py
+main_2_webhook_has_invoice.py

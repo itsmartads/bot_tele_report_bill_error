@@ -1,0 +1,36 @@
+version: '3.8'
+
+services:
+  telegram-report-bill-bot:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: telegram-report-bill-bot
+    restart: unless-stopped
+    volumes:
+      # Mount data files để lưu trữ dữ liệu
+      - ./campaigns.json:/app/campaigns.json
+      - ./credentials.json:/app/credentials.json
+      # Mount .env file
+      - ./.env:/app/.env:ro
+    environment:
+      - PYTHONUNBUFFERED=1
+      - TZ=Asia/Ho_Chi_Minh
+    healthcheck:
+      test: [ "CMD", "python", "-c", "print('Bot is running')" ]
+      interval: 60s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+    # Resource limits
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+        reservations:
+          memory: 256M
